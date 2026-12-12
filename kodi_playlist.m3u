@@ -373,7 +373,7 @@ http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
 #EXTINF:-1 tvg-id="TVBS.tw" tvg-name="TVBS HD" tvg-chno="TW1038" group-title="14 台湾・公開配信",TVBS HD（ロゴ確認済）
 https://hrtv.118138.xyz/hr/VFZCUw.m3u8
 #EXTINF:-1 tvg-id="SETNews.tw" tvg-name="三立新聞台" tvg-chno="TW3022" group-title="14 台湾・公開配信",三立新聞台（ロゴ確認済）
-https://uwu.tv/yeYC0mbSIOo.m3u8
+https://d2jc41c1shgcol.cloudfront.net/live/setnewsrtmp/playlist.m3u8
 #EXTINF:-1 tvg-id="PTS.tw" tvg-name="公視HD" tvg-chno="TW3024" group-title="14 台湾・公開配信",公視HD（ロゴ確認済）
 http://211.72.174.95:8116/0.ts
 #EXTINF:-1 tvg-id="CNNInternational.us@Taiwan" tvg-name="CNN International HD" tvg-chno="TW3026" group-title="14 台湾・公開配信",CNN International HD（番組表照合済）
