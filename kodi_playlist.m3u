@@ -358,8 +358,8 @@ http://211.72.174.95:8112/0.ts
 http://125.227.210.55:3020/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CinemaxAsia.sg@Taiwan" tvg-name="Cinemax" tvg-chno="TW1001" group-title="14 台湾・公開配信",Cinemax（台湾回線・ロゴ確認済）
 http://125.227.210.55:1001/VideoInput/play.ts
-#EXTINF:-1 tvg-id="CNBCAsia.sg@Taiwan" tvg-name="CNBC Asia" tvg-chno="TW1002" group-title="14 台湾・公開配信",CNBC Asia（台湾回線・ロゴ確認済）
-http://125.227.210.55:1002/VideoInput/play.ts
+#EXTINF:-1 tvg-id="CNBCAsia.sg@Taiwan" tvg-name="CNBC Asia" tvg-chno="TW1002" group-title="14 台湾・公開配信",CNBC Asia（アジア回線・台湾番組照合済・途中切断あり）
+http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34581
 #EXTINF:-1 tvg-id="HBOAsia.sg@Taiwan" tvg-name="HBO HD" tvg-chno="TW1003" group-title="14 台湾・公開配信",HBO HD（台湾回線・ロゴ確認済）
 http://125.227.210.55:1003/VideoInput/play.ts
 #EXTINF:-1 tvg-id="DiscoveryAsia.sg@Taiwan" tvg-name="Discovery Asia HD" tvg-chno="TW1004" group-title="14 台湾・公開配信",Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）
