@@ -282,7 +282,7 @@ TAIWAN_HINET_CHANNELS = [
     ("TTV.tw", "台視HD", "3018", "台視HD（主回線・ロゴ確認済）"),
     ("SanlihTaiwanChannel.tw", "三立台灣台", "3020", "三立台灣台（ロゴ確認済）"),
     ("CinemaxAsia.sg@Taiwan", "Cinemax", "1001", "Cinemax（台湾回線・ロゴ確認済）"),
-    ("CNBCAsia.sg@Taiwan", "CNBC Asia", "1002", "CNBC Asia（番組表照合済）"),
+    ("CNBCAsia.sg@Taiwan", "CNBC Asia", "1002", "CNBC Asia（台湾回線・ロゴ確認済）"),
     ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（台湾回線・ロゴ確認済）"),
     ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（台湾回線・ロゴ確認済）"),
     ("VideolandSports.tw", "緯來體育台HD", "1005", "緯來體育台HD（ロゴ確認済）"),

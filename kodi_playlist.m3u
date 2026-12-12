@@ -358,8 +358,8 @@ http://211.72.174.95:8112/0.ts
 http://125.227.210.55:3020/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CinemaxAsia.sg@Taiwan" tvg-name="Cinemax" tvg-chno="TW1001" group-title="14 台湾・公開配信",Cinemax（台湾回線・ロゴ確認済）
 http://125.227.210.55:1001/VideoInput/play.ts
-#EXTINF:-1 tvg-id="CNBCAsia.sg@Taiwan" tvg-name="CNBC Asia" tvg-chno="TW1002" group-title="14 台湾・公開配信",CNBC Asia（番組表照合済）
-https://pop14-ec3-ateme.tv360.vn:443/tok_eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOiIxNzk3MTA1NjcyIiwic2lwIjoiIiwicGF0aCI6Ii9saXZlL2Vkcy80Njk0NjkvSExTX0NsZWFuX01ITF82cy8iLCJzZXNzaW9uX2Nkbl9pZCI6IjUxNDQ0MzUwNjhlNDgzYTgiLCJzZXNzaW9uX2lkIjoiIiwiY2xpZW50X2lkIjoiIiwiZGV2aWNlX2lkIjoiIiwibWF4X3Nlc3Npb25zIjowLCJzZXNzaW9uX2R1cmF0aW9uIjowLCJ1cmwiOiJodHRwczovLzE3Mi4yNC4xNzMuMTk2Iiwic2Vzc2lvbl90aW1lb3V0IjowLCJhdWQiOiIxMzgiLCJzb3VyY2VzIjpbNDk1XX0=.OVbCUtRLFOIsdkyjnDSVJ42Yp1eHs83Tf_19b8guRPnB44Z1BIq53_p6HaQzFxNcQRIMGuqrY_HHO08BJ5M05Q==/live/eds/469469/HLS_Clean_MHL_6s/index.m3u8
+#EXTINF:-1 tvg-id="CNBCAsia.sg@Taiwan" tvg-name="CNBC Asia" tvg-chno="TW1002" group-title="14 台湾・公開配信",CNBC Asia（台湾回線・ロゴ確認済）
+http://125.227.210.55:1002/VideoInput/play.ts
 #EXTINF:-1 tvg-id="HBOAsia.sg@Taiwan" tvg-name="HBO HD" tvg-chno="TW1003" group-title="14 台湾・公開配信",HBO HD（台湾回線・ロゴ確認済）
 http://125.227.210.55:1003/VideoInput/play.ts
 #EXTINF:-1 tvg-id="DiscoveryAsia.sg@Taiwan" tvg-name="Discovery Asia HD" tvg-chno="TW1004" group-title="14 台湾・公開配信",Discovery Asia HD（台湾回線・ロゴ確認済）
