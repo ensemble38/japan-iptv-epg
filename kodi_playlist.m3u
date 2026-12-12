@@ -362,8 +362,8 @@ http://125.227.210.55:1001/VideoInput/play.ts
 http://125.227.210.55:1002/VideoInput/play.ts
 #EXTINF:-1 tvg-id="HBOAsia.sg@Taiwan" tvg-name="HBO HD" tvg-chno="TW1003" group-title="14 台湾・公開配信",HBO HD（台湾回線・ロゴ確認済）
 http://125.227.210.55:1003/VideoInput/play.ts
-#EXTINF:-1 tvg-id="DiscoveryAsia.sg@Taiwan" tvg-name="Discovery Asia HD" tvg-chno="TW1004" group-title="14 台湾・公開配信",Discovery Asia HD（台湾回線・ロゴ確認済）
-http://125.227.210.55:1004/VideoInput/play.ts
+#EXTINF:-1 tvg-id="DiscoveryAsia.sg@Taiwan" tvg-name="Discovery Asia HD" tvg-chno="TW1004" group-title="14 台湾・公開配信",Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）
+http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34712
 #EXTINF:-1 tvg-id="VideolandSports.tw" tvg-name="緯來體育台HD" tvg-chno="TW1005" group-title="14 台湾・公開配信",緯來體育台HD（ロゴ確認済）
 http://125.227.210.55:1005/VideoInput/play.ts
 #EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW1008" group-title="14 台湾・公開配信",台視HD（予備・局ロゴ・映像・音声確認済）

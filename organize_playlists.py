@@ -38,6 +38,7 @@ SPECIALIST_IDS = {
 }
 
 ROUTE_UPDATES = {
+    "http://125.227.210.55:1004/VideoInput/play.ts": "http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34712",
     "http://125.227.210.55:1008/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
     "http://125.227.210.55:1036/VideoInput/play.ts": "http://38.64.72.148/hls/modn/list/4027/playlist.m3u8",
     "http://125.227.210.55:1038/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/VFZCUw.m3u8",
@@ -284,7 +285,7 @@ TAIWAN_HINET_CHANNELS = [
     ("CinemaxAsia.sg@Taiwan", "Cinemax", "1001", "Cinemax（台湾回線・ロゴ確認済）"),
     ("CNBCAsia.sg@Taiwan", "CNBC Asia", "1002", "CNBC Asia（台湾回線・ロゴ確認済）"),
     ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（台湾回線・ロゴ確認済）"),
-    ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（台湾回線・ロゴ確認済）"),
+    ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）"),
     ("VideolandSports.tw", "緯來體育台HD", "1005", "緯來體育台HD（ロゴ確認済）"),
     ("TTV.tw", "台視HD", "1008", "台視HD（予備・局ロゴ・映像・音声確認済）"),
     ("TVBSNews.tw", "TVBS新聞台HD", "1036", "TVBS新聞台HD（ロゴ確認済）"),
