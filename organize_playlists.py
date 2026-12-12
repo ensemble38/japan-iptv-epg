@@ -286,7 +286,7 @@ TAIWAN_HINET_CHANNELS = [
     ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（台湾回線・ロゴ確認済）"),
     ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（台湾回線・ロゴ確認済）"),
     ("VideolandSports.tw", "緯來體育台HD", "1005", "緯來體育台HD（ロゴ確認済）"),
-    ("TTV.tw", "台視HD", "1008", "台視HD（予備・3018と同一映像確認済）"),
+    ("TTV.tw", "台視HD", "1008", "台視HD（予備・局ロゴ・映像・音声確認済）"),
     ("TVBSNews.tw", "TVBS新聞台HD", "1036", "TVBS新聞台HD（ロゴ確認済）"),
     ("TVBS.tw", "TVBS HD", "1038", "TVBS HD（ロゴ確認済）"),
     ("SETNews.tw", "三立新聞台", "3022", "三立新聞台（ロゴ確認済）"),

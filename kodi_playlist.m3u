@@ -366,7 +366,7 @@ http://125.227.210.55:1003/VideoInput/play.ts
 http://125.227.210.55:1004/VideoInput/play.ts
 #EXTINF:-1 tvg-id="VideolandSports.tw" tvg-name="緯來體育台HD" tvg-chno="TW1005" group-title="14 台湾・公開配信",緯來體育台HD（ロゴ確認済）
 http://125.227.210.55:1005/VideoInput/play.ts
-#EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW1008" group-title="14 台湾・公開配信",台視HD（予備・3018と同一映像確認済）
+#EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW1008" group-title="14 台湾・公開配信",台視HD（予備・局ロゴ・映像・音声確認済）
 https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8
 #EXTINF:-1 tvg-id="TVBSNews.tw" tvg-name="TVBS新聞台HD" tvg-chno="TW1036" group-title="14 台湾・公開配信",TVBS新聞台HD（ロゴ確認済）
 http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
