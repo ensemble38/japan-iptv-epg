@@ -37,6 +37,12 @@ SPECIALIST_IDS = {
     "QVC.jp@SD",
 }
 
+ROUTE_UPDATES = {
+    "http://125.227.210.55:3018/VideoInput/play.ts": "http://211.72.174.95:8112/0.ts",
+    "http://125.227.210.55:3049/VideoInput/play.ts": "http://211.72.174.95:8113/0.ts",
+    "http://125.227.210.55:3024/VideoInput/play.ts": "http://211.72.174.95:8116/0.ts",
+}
+
 SOURCE_UPDATES = {
     "rch_100": "https://igo-shogi-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-12-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=igoshogieu&ads.rtv_content_id=12&ads.stream_type=hlslinear&channel_id=12&publishing_platform_id=16&tenant_identifier=rchannels",
     "rch_86": "https://pet-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-18-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=peteu&ads.rtv_content_id=18&ads.stream_type=hlslinear&channel_id=18&publishing_platform_id=16&tenant_identifier=rchannels",
@@ -383,7 +389,7 @@ def organize(path: Path) -> None:
     }
     for playlist_id, name, port, label in TAIWAN_HINET_CHANNELS:
         url = f"http://125.227.210.55:{port}/VideoInput/play.ts"
-        if url in existing_urls or SOURCE_UPDATES.get(playlist_id) in existing_urls:
+        if url in existing_urls or ROUTE_UPDATES.get(url) in existing_urls or SOURCE_UPDATES.get(playlist_id) in existing_urls:
             continue
         extinf = (
             f'#EXTINF:-1 tvg-id="{playlist_id}" tvg-name="{name}" tvg-chno="TW{port}" '
@@ -421,7 +427,8 @@ def organize(path: Path) -> None:
 
     for block in blocks:
         playlist_id = tvg_id(block[0])
-        replacement = SOURCE_UPDATES.get(playlist_id)
+        url = next(line for line in block[1:] if line and not line.startswith("#"))
+        replacement = ROUTE_UPDATES.get(url) or SOURCE_UPDATES.get(playlist_id)
         if replacement:
             block[:] = [line for line in block if line.startswith("#")]
             block.append(replacement)
