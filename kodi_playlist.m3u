@@ -383,7 +383,7 @@ http://125.227.210.55:3027/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CTiEntertainment.tw" tvg-name="中天娛樂台HD" tvg-chno="TW3044" group-title="14 台湾・公開配信",中天娛樂台HD（ロゴ確認済）
 http://61.221.215.25:8800/hls/47/index.m3u8
 #EXTINF:-1 tvg-id="TVBSG.tw" tvg-name="TVBS歡樂台HD" tvg-chno="TW3047" group-title="14 台湾・公開配信",TVBS歡樂台HD（ロゴ確認済）
-http://38.64.72.148:80/hls/modn/list/4005/chunklist0.m3u8
+http://38.64.72.148:80/hls/modn/list/4005/chunklist1.m3u8
 #EXTINF:-1 tvg-id="CTV.tw" tvg-name="中視HD" tvg-chno="TW3049" group-title="14 台湾・公開配信",中視HD（ロゴ確認済）
 http://211.72.174.95:8113/0.ts
 #EXTINF:-1 tvg-id="JimJam.uk" group-title="15 海外",JimJam

@@ -59,7 +59,7 @@ SOURCE_UPDATES = {
     "rch_42": "https://adult-movies-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-3-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=adultmovieeu&ads.rtv_content_id=3&ads.stream_type=hlslinear&channel_id=3&publishing_platform_id=16&tenant_identifier=rchannels",
     "rch_41": "https://gravure-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-2-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=idolgravureeu&ads.rtv_content_id=2&ads.stream_type=hlslinear&channel_id=2&publishing_platform_id=16&tenant_identifier=rchannels",
     "rch_40": "https://shigeki-strong-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-1-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=shigekistrongeu&ads.rtv_content_id=1&ads.stream_type=hlslinear&channel_id=1&publishing_platform_id=16&tenant_identifier=rchannels",
-    "TVBSG.tw": "http://38.64.72.148:80/hls/modn/list/4005/chunklist0.m3u8",
+    "TVBSG.tw": "http://38.64.72.148:80/hls/modn/list/4005/chunklist1.m3u8",
     # The retired CloudFront HLS now returns 403. Japan CGNTV's current live page
     # embeds this official YouTube channel; it is only resolvable while the station is live.
     "CGNTVJapan.jp@SD": "https://www.youtube.com/channel/UCtmf6YK4fCCOzlPWcbQvITw/live",
