@@ -2,6 +2,11 @@ name: Update XMLTV
 
 on:
   workflow_dispatch:
+    inputs:
+      playlist_only:
+        description: Publish the Kodi playlist using the currently published XMLTV files
+        type: boolean
+        default: false
   schedule:
     - cron: "17 * * * *"
 
@@ -26,7 +31,42 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build and validate XMLTV
+        if: ${{ !inputs.playlist_only }}
         run: python build_epg.py
+      - name: Refresh Kodi playlist and preserve published guides
+        if: ${{ inputs.playlist_only }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://ensemble38.github.io/japan-iptv-epg
+          for file in japan_iptv_epg.xml japan_iptv_epg.xml.gz japan_iptv_kodi_epg.xml japan_iptv_kodi_epg.xml.gz status.json kodi_status.json; do
+            curl --fail --silent --show-error --retry 2 --max-time 30 "$base/$file" -o "public/$file"
+          done
+          python - <<'PY'
+          import csv
+          import gzip
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from audit_playlist import parse_playlist
+
+          with open("kodi_channels.csv", encoding="utf-8-sig", newline="") as file:
+              expected = {row["tvg_id"] for row in csv.DictReader(file)}
+          entries = parse_playlist(Path("kodi_playlist.m3u"))
+          assert {entry.tvg_id for entry in entries} == expected
+          assert all(not entry.group.startswith("99 ") for entry in entries)
+          for stem in ("japan_iptv_epg", "japan_iptv_kodi_epg"):
+              plain = Path(f"public/{stem}.xml").read_bytes()
+              with gzip.open(f"public/{stem}.xml.gz", "rb") as archive:
+                  assert archive.read() == plain
+              guide = ET.fromstring(plain)
+              assert guide.tag == "tv" and guide.find("programme") is not None
+              if stem == "japan_iptv_kodi_epg":
+                  assert {node.attrib["id"] for node in guide.findall("channel")} == expected
+          for file in ("status.json", "kodi_status.json"):
+              json.loads(Path(f"public/{file}").read_bytes())
+          PY
+          cp kodi_playlist.m3u public/japan_iptv_kodi_tv_safe.m3u
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
