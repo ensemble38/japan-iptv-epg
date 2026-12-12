@@ -277,7 +277,7 @@ ADULT_BLOCKS = [
 
 
 TAIWAN_HINET_CHANNELS = [
-    ("KBSWorld.kr", "KBS World", "1025", "KBS World（台湾回線・ロゴ確認済）"),
+    ("KBSWorld.kr", "KBS World", "1025", "KBS World（ロゴ・番組照合済）"),
     ("FTVNews.tw", "民視新聞台HD", "3017", "民視新聞台HD（ロゴ確認済）"),
     ("TTV.tw", "台視HD", "3018", "台視HD（主回線・ロゴ確認済）"),
     ("SanlihTaiwanChannel.tw", "三立台灣台", "3020", "三立台灣台（ロゴ確認済）"),
