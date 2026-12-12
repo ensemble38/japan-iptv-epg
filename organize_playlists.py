@@ -38,6 +38,9 @@ SPECIALIST_IDS = {
 }
 
 ROUTE_UPDATES = {
+    "http://125.227.210.55:1008/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
+    "http://125.227.210.55:1036/VideoInput/play.ts": "http://38.64.72.148/hls/modn/list/4027/playlist.m3u8",
+    "http://125.227.210.55:1038/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/VFZCUw.m3u8",
     "http://125.227.210.55:3018/VideoInput/play.ts": "http://211.72.174.95:8112/0.ts",
     "http://125.227.210.55:3049/VideoInput/play.ts": "http://211.72.174.95:8113/0.ts",
     "http://125.227.210.55:3024/VideoInput/play.ts": "http://211.72.174.95:8116/0.ts",

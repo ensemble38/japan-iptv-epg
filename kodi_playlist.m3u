@@ -367,11 +367,11 @@ http://125.227.210.55:1004/VideoInput/play.ts
 #EXTINF:-1 tvg-id="VideolandSports.tw" tvg-name="緯來體育台HD" tvg-chno="TW1005" group-title="14 台湾・公開配信",緯來體育台HD（ロゴ確認済）
 http://125.227.210.55:1005/VideoInput/play.ts
 #EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW1008" group-title="14 台湾・公開配信",台視HD（予備・3018と同一映像確認済）
-http://125.227.210.55:1008/VideoInput/play.ts
+https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8
 #EXTINF:-1 tvg-id="TVBSNews.tw" tvg-name="TVBS新聞台HD" tvg-chno="TW1036" group-title="14 台湾・公開配信",TVBS新聞台HD（ロゴ確認済）
-http://125.227.210.55:1036/VideoInput/play.ts
+http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
 #EXTINF:-1 tvg-id="TVBS.tw" tvg-name="TVBS HD" tvg-chno="TW1038" group-title="14 台湾・公開配信",TVBS HD（ロゴ確認済）
-http://125.227.210.55:1038/VideoInput/play.ts
+https://hrtv.118138.xyz/hr/VFZCUw.m3u8
 #EXTINF:-1 tvg-id="SETNews.tw" tvg-name="三立新聞台" tvg-chno="TW3022" group-title="14 台湾・公開配信",三立新聞台（ロゴ確認済）
 http://125.227.210.55:3022/VideoInput/play.ts
 #EXTINF:-1 tvg-id="PTS.tw" tvg-name="公視HD" tvg-chno="TW3024" group-title="14 台湾・公開配信",公視HD（ロゴ確認済）
