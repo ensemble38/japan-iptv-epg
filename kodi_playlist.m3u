@@ -351,7 +351,7 @@ https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w117
 #EXTINF:-1 tvg-id="KBSWorld.kr" tvg-name="KBS World" tvg-chno="TW1025" group-title="14 台湾・公開配信",KBS World（ロゴ・番組照合済）
 https://freem3u.xyz/api/live/play.m3u8?vid=213
 #EXTINF:-1 tvg-id="FTVNews.tw" tvg-name="民視新聞台HD" tvg-chno="TW3017" group-title="14 台湾・公開配信",民視新聞台HD（ロゴ確認済）
-http://38.64.72.148/hls/modn/list/4012/playlist.m3u8
+http://38.64.72.148:80/hls/modn/list/4012/chunklist1.m3u8?blog.ntnas.top
 #EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW3018" group-title="14 台湾・公開配信",台視HD（主回線・ロゴ確認済）
 http://211.72.174.95:8112/0.ts
 #EXTINF:-1 tvg-id="SanlihTaiwanChannel.tw" tvg-name="三立台灣台" tvg-chno="TW3020" group-title="14 台湾・公開配信",三立台灣台（ロゴ確認済）
