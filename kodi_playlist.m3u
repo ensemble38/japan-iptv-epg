@@ -355,7 +355,7 @@ http://38.64.72.148:80/hls/modn/list/4012/chunklist1.m3u8?blog.ntnas.top
 #EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW3018" group-title="14 台湾・公開配信",台視HD（主回線・ロゴ確認済）
 http://211.72.174.95:8112/0.ts
 #EXTINF:-1 tvg-id="SanlihTaiwanChannel.tw" tvg-name="三立台灣台" tvg-chno="TW3020" group-title="14 台湾・公開配信",三立台灣台（ロゴ確認済）
-http://125.227.210.55:3020/VideoInput/play.ts
+http://50.7.38.210:8072/sanlitaiwan/playlist.m3u8
 #EXTINF:-1 tvg-id="CinemaxAsia.sg@Taiwan" tvg-name="Cinemax" tvg-chno="TW1001" group-title="14 台湾・公開配信",Cinemax（台湾回線・ロゴ確認済）
 http://125.227.210.55:1001/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CNBCAsia.sg@Taiwan" tvg-name="CNBC Asia" tvg-chno="TW1002" group-title="14 台湾・公開配信",CNBC Asia（アジア回線・台湾番組照合済・途中切断あり）
@@ -365,7 +365,7 @@ http://125.227.210.55:1003/VideoInput/play.ts
 #EXTINF:-1 tvg-id="DiscoveryAsia.sg@Taiwan" tvg-name="Discovery Asia HD" tvg-chno="TW1004" group-title="14 台湾・公開配信",Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）
 http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34712
 #EXTINF:-1 tvg-id="VideolandSports.tw" tvg-name="緯來體育台HD" tvg-chno="TW1005" group-title="14 台湾・公開配信",緯來體育台HD（ロゴ確認済）
-http://125.227.210.55:1005/VideoInput/play.ts
+http://50.7.38.210:8072/videolandsport/playlist.m3u8
 #EXTINF:-1 tvg-id="TTV.tw" tvg-name="台視HD" tvg-chno="TW1008" group-title="14 台湾・公開配信",台視HD（予備・局ロゴ・映像・音声確認済）
 https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8
 #EXTINF:-1 tvg-id="TVBSNews.tw" tvg-name="TVBS新聞台HD" tvg-chno="TW1036" group-title="14 台湾・公開配信",TVBS新聞台HD（ロゴ確認済）
@@ -381,7 +381,7 @@ https://vid.hls.protv.ro/liveibu8/liveibu8_highw/index.m3u8?1
 #EXTINF:-1 tvg-id="CartoonNetworkAsia.sg@Taiwan" tvg-name="Cartoon Network Asia" tvg-chno="TW3027" group-title="14 台湾・公開配信",Cartoon Network Asia（台湾回線・ロゴ確認済）
 http://125.227.210.55:3027/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CTiEntertainment.tw" tvg-name="中天娛樂台HD" tvg-chno="TW3044" group-title="14 台湾・公開配信",中天娛樂台HD（ロゴ確認済）
-http://61.221.215.25:8800/hls/47/index.m3u8
+http://50.7.38.210:8072/ctient/playlist.m3u8
 #EXTINF:-1 tvg-id="TVBSG.tw" tvg-name="TVBS歡樂台HD" tvg-chno="TW3047" group-title="14 台湾・公開配信",TVBS歡樂台HD（ロゴ確認済）
 http://38.64.72.148:80/hls/modn/list/4005/chunklist1.m3u8
 #EXTINF:-1 tvg-id="CTV.tw" tvg-name="中視HD" tvg-chno="TW3049" group-title="14 台湾・公開配信",中視HD（ロゴ確認済）
