@@ -39,7 +39,7 @@ SPECIALIST_IDS = {
 
 ROUTE_UPDATES = {
     "http://125.227.210.55:1002/VideoInput/play.ts": "http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34581",
-    "http://125.227.210.55:1004/VideoInput/play.ts": "http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34712",
+    "http://125.227.210.55:1004/VideoInput/play.ts": "http://50.7.38.210:8072/discoverytwn_twn/playlist.m3u8",
     "http://125.227.210.55:1008/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
     "http://125.227.210.55:1036/VideoInput/play.ts": "https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8",
     "http://125.227.210.55:1038/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/VFZCUw.m3u8",
@@ -49,6 +49,7 @@ ROUTE_UPDATES = {
 }
 
 SOURCE_UPDATES = {
+    "CinemaxAsia.sg@Taiwan": "http://50.7.38.210:8072/cinemax_twn/playlist.m3u8",
     "rch_100": "https://igo-shogi-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-12-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=igoshogieu&ads.rtv_content_id=12&ads.stream_type=hlslinear&channel_id=12&publishing_platform_id=16&tenant_identifier=rchannels",
     "rch_86": "https://pet-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-18-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=peteu&ads.rtv_content_id=18&ads.stream_type=hlslinear&channel_id=18&publishing_platform_id=16&tenant_identifier=rchannels",
     "FTVNews.tw": "http://38.64.72.148:80/hls/modn/list/4012/chunklist1.m3u8?blog.ntnas.top",
