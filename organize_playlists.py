@@ -38,9 +38,17 @@ SPECIALIST_IDS = {
 }
 
 SOURCE_UPDATES = {
-    "rch_86": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-pet-cmaf-rakutenjp/playlist.m3u8",
-    "rch_100": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-igo-shogi-cmaf-rakutenjp/playlist.m3u8",
-    "rch_98": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-rvariety-cmaf-rakutenjp/playlist.m3u8",
+    "rch_100": "https://igo-shogi-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-12-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=igoshogieu&ads.rtv_content_id=12&ads.stream_type=hlslinear&channel_id=12&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_86": "https://pet-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-18-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=peteu&ads.rtv_content_id=18&ads.stream_type=hlslinear&channel_id=18&publishing_platform_id=16&tenant_identifier=rchannels",
+    "FTVNews.tw": "http://38.64.72.148/hls/modn/list/4012/playlist.m3u8",
+    "CTiEntertainment.tw": "http://61.221.215.25:8800/hls/47/index.m3u8",
+    "rch_37": "https://deep-nagoya-tv-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-9-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=nagoyatveu&ads.rtv_content_id=9&ads.stream_type=hlslinear&channel_id=9&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_98": "https://sexy-entertainment-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-5-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=sexyentermeeu&ads.rtv_content_id=5&ads.stream_type=hlslinear&channel_id=5&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_59": "https://mens-neco-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-4-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=mensnecoeu&ads.rtv_content_id=4&ads.stream_type=hlslinear&channel_id=4&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_42": "https://adult-movies-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-3-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=adultmovieeu&ads.rtv_content_id=3&ads.stream_type=hlslinear&channel_id=3&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_41": "https://gravure-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-2-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=idolgravureeu&ads.rtv_content_id=2&ads.stream_type=hlslinear&channel_id=2&publishing_platform_id=16&tenant_identifier=rchannels",
+    "rch_40": "https://shigeki-strong-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-1-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=shigekistrongeu&ads.rtv_content_id=1&ads.stream_type=hlslinear&channel_id=1&publishing_platform_id=16&tenant_identifier=rchannels",
+    "TVBSG.tw": "http://38.64.72.148:80/hls/modn/list/4005/chunklist0.m3u8",
     # The retired CloudFront HLS now returns 403. Japan CGNTV's current live page
     # embeds this official YouTube channel; it is only resolvable while the station is live.
     "CGNTVJapan.jp@SD": "https://www.youtube.com/channel/UCtmf6YK4fCCOzlPWcbQvITw/live",
@@ -375,7 +383,7 @@ def organize(path: Path) -> None:
     }
     for playlist_id, name, port, label in TAIWAN_HINET_CHANNELS:
         url = f"http://125.227.210.55:{port}/VideoInput/play.ts"
-        if url in existing_urls:
+        if url in existing_urls or SOURCE_UPDATES.get(playlist_id) in existing_urls:
             continue
         extinf = (
             f'#EXTINF:-1 tvg-id="{playlist_id}" tvg-name="{name}" tvg-chno="TW{port}" '
@@ -407,7 +415,7 @@ def organize(path: Path) -> None:
         }
         for block in ADULT_BLOCKS:
             url = next(line for line in block[1:] if line and not line.startswith("#"))
-            if url not in existing_urls:
+            if url not in existing_urls and SOURCE_UPDATES.get(tvg_id(block[0])) not in existing_urls:
                 blocks.append(block.copy())
                 existing_urls.add(url)
 
