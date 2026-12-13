@@ -215,8 +215,8 @@ ADULT_BLOCKS = [
     ],
     [
         '#EXTINF:-1 tvg-id="JingYanAdultMovie.tw" tvg-name="驚豔成人電影台" tvg-chno="AD943" '
-        'group-title="99 成人・年齢制限",驚豔台（台湾・別CDN予備・12秒A/V・ロゴ確認済）',
-        "http://ctrl.yunshipin.bbroot.com:8080/streams/ds7fcf8th2/gc/playlist.m3u8",
+        'group-title="99 成人・年齢制限",驚豔台（台湾・別ホスト予備）',
+        "http://128.14.206.166/pull-f5.flive.douyincdn.com/live/jyt.flv",
     ],
     [
         '#EXTINF:-1 tvg-id="RealityKingsTV.us" tvg-name="Reality Kings TV" tvg-chno="AD944" '
