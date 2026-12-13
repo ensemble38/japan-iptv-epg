@@ -7,6 +7,10 @@ on:
         description: Publish the Kodi playlist using the currently published XMLTV files
         type: boolean
         default: false
+      refresh_channels:
+        description: Space-separated playlist IDs to refresh in the published guides (playlist_only mode)
+        type: string
+        default: ""
   schedule:
     - cron: "17 * * * *"
 
@@ -36,12 +40,18 @@ jobs:
       - name: Refresh Kodi playlist and preserve published guides
         if: ${{ inputs.playlist_only }}
         shell: bash
+        env:
+          REFRESH_CHANNELS: ${{ inputs.refresh_channels }}
         run: |
           set -euo pipefail
           base=https://ensemble38.github.io/japan-iptv-epg
           for file in japan_iptv_epg.xml japan_iptv_epg.xml.gz japan_iptv_kodi_epg.xml japan_iptv_kodi_epg.xml.gz status.json kodi_status.json; do
             curl --fail --silent --show-error --retry 2 --max-time 30 "$base/$file" -o "public/$file"
           done
+          if [[ -n "$REFRESH_CHANNELS" ]]; then
+            read -r -a channel_ids <<< "$REFRESH_CHANNELS"
+            python refresh_epg_channels.py "${channel_ids[@]}"
+          fi
           python - <<'PY'
           import csv
           import gzip
