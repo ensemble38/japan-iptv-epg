@@ -38,7 +38,6 @@ SPECIALIST_IDS = {
 }
 
 ROUTE_UPDATES = {
-    "http://125.227.210.55:1002/VideoInput/play.ts": "http://31.43.191.125:8080/vip4341769853739/7d425e89ed9e/34581",
     "http://125.227.210.55:1004/VideoInput/play.ts": "http://50.7.38.210:8072/discoverytwn_twn/playlist.m3u8",
     "http://125.227.210.55:1008/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
     "http://125.227.210.55:1036/VideoInput/play.ts": "https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8",
@@ -49,6 +48,9 @@ ROUTE_UPDATES = {
 }
 
 SOURCE_UPDATES = {
+    "CartoonNetworkAsia.sg@Taiwan": "http://50.7.38.210:8072/momo1_twn/playlist.m3u8",
+    "HBOAsia.sg@Taiwan": "http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8",
+    "CNBCAsia.sg@Taiwan": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
     "CinemaxAsia.sg@Taiwan": "http://50.7.38.210:8072/cinemax_twn/playlist.m3u8",
     "rch_100": "https://igo-shogi-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-12-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=igoshogieu&ads.rtv_content_id=12&ads.stream_type=hlslinear&channel_id=12&publishing_platform_id=16&tenant_identifier=rchannels",
     "rch_86": "https://pet-jp.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rchannels-18-playout/master.m3u8?ads.country=jp&ads.custom_device_type=r_channels&ads.language=ja&ads.rtv_channel_name=peteu&ads.rtv_content_id=18&ads.stream_type=hlslinear&channel_id=18&publishing_platform_id=16&tenant_identifier=rchannels",
@@ -287,8 +289,8 @@ TAIWAN_HINET_CHANNELS = [
     ("TTV.tw", "台視HD", "3018", "台視HD（主回線・ロゴ確認済）"),
     ("SanlihTaiwanChannel.tw", "三立台灣台", "3020", "三立台灣台（ロゴ確認済）"),
     ("CinemaxAsia.sg@Taiwan", "Cinemax", "1001", "Cinemax（台湾回線・ロゴ確認済）"),
-    ("CNBCAsia.sg@Taiwan", "CNBC Asia", "1002", "CNBC Asia（アジア回線・台湾番組照合済・途中切断あり）"),
-    ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（台湾回線・ロゴ確認済）"),
+    ("CNBCAsia.sg@Taiwan", "CNBC Europe", "1002", "CNBC（欧州版）"),
+    ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（チェコ版）"),
     ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）"),
     ("VideolandSports.tw", "緯來體育台HD", "1005", "緯來體育台HD（ロゴ確認済）"),
     ("TTV.tw", "台視HD", "1008", "台視HD（予備・局ロゴ・映像・音声確認済）"),
@@ -297,7 +299,7 @@ TAIWAN_HINET_CHANNELS = [
     ("SETNews.tw", "三立新聞台", "3022", "三立新聞台（ロゴ確認済）"),
     ("PTS.tw", "公視HD", "3024", "公視HD（ロゴ確認済）"),
     ("CNNInternational.us@Taiwan", "CNN International HD", "3026", "CNN International HD（番組表照合済）"),
-    ("CartoonNetworkAsia.sg@Taiwan", "Cartoon Network Asia", "3027", "Cartoon Network Asia（台湾回線・ロゴ確認済）"),
+    ("CartoonNetworkAsia.sg@Taiwan", "Cartoon Network", "3027", "Cartoon Network（台湾・卡通頻道）"),
     ("CTiEntertainment.tw", "中天娛樂台HD", "3044", "中天娛樂台HD（ロゴ確認済）"),
     ("TVBSG.tw", "TVBS歡樂台HD", "3047", "TVBS歡樂台HD（ロゴ確認済）"),
     ("CTV.tw", "中視HD", "3049", "中視HD（ロゴ確認済）"),
