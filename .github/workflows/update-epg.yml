@@ -11,6 +11,10 @@ on:
         description: Space-separated playlist IDs to refresh in the published guides (playlist_only mode)
         type: string
         default: ""
+      refresh_reassigned_adult:
+        description: Refresh the five reassigned Taiwan adult slots (playlist_only mode)
+        type: boolean
+        default: false
   schedule:
     - cron: "17 * * * *"
 
@@ -42,6 +46,7 @@ jobs:
         shell: bash
         env:
           REFRESH_CHANNELS: ${{ inputs.refresh_channels }}
+          REFRESH_REASSIGNED_ADULT: ${{ inputs.refresh_reassigned_adult }}
         run: |
           set -euo pipefail
           base=https://ensemble38.github.io/japan-iptv-epg
@@ -51,6 +56,9 @@ jobs:
           if [[ -n "$REFRESH_CHANNELS" ]]; then
             read -r -a channel_ids <<< "$REFRESH_CHANNELS"
             python refresh_epg_channels.py "${channel_ids[@]}"
+          fi
+          if [[ "$REFRESH_REASSIGNED_ADULT" == "true" ]]; then
+            python refresh_reassigned_adult_channels.py
           fi
           python - <<'PY'
           import csv
