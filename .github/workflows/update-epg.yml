@@ -1,6 +1,13 @@
 name: Update XMLTV
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "channels.csv"
+      - "kodi_playlist.m3u"
+      - "refresh_reassigned_adult_channels.py"
+      - ".github/workflows/update-epg.yml"
   workflow_dispatch:
     inputs:
       playlist_only:
@@ -39,14 +46,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build and validate XMLTV
-        if: ${{ !inputs.playlist_only }}
+        if: ${{ github.event_name != 'push' && !inputs.playlist_only }}
         run: python build_epg.py
       - name: Refresh Kodi playlist and preserve published guides
-        if: ${{ inputs.playlist_only }}
+        if: ${{ github.event_name == 'push' || inputs.playlist_only }}
         shell: bash
         env:
           REFRESH_CHANNELS: ${{ inputs.refresh_channels }}
-          REFRESH_REASSIGNED_ADULT: ${{ inputs.refresh_reassigned_adult }}
+          REFRESH_REASSIGNED_ADULT: ${{ github.event_name == 'push' || inputs.refresh_reassigned_adult }}
         run: |
           set -euo pipefail
           base=https://ensemble38.github.io/japan-iptv-epg
