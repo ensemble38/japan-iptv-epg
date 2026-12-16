@@ -6,6 +6,7 @@ on:
     paths:
       - "channels.csv"
       - "kodi_playlist.m3u"
+      - "refresh_epg_channels.py"
       - "refresh_reassigned_adult_channels.py"
       - ".github/workflows/update-epg.yml"
   workflow_dispatch:
