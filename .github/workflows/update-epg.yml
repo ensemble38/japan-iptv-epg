@@ -53,7 +53,7 @@ jobs:
         shell: bash
         env:
           REFRESH_CHANNELS: ${{ inputs.refresh_channels }}
-          REFRESH_REASSIGNED_ADULT: ${{ github.event_name == 'push' || inputs.refresh_reassigned_adult }}
+          REFRESH_REASSIGNED_ADULT: ${{ inputs.refresh_reassigned_adult }}
         run: |
           set -euo pipefail
           base=https://ensemble38.github.io/japan-iptv-epg
