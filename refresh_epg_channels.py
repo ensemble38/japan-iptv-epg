@@ -1,5 +1,6 @@
 """Refresh specific channel mappings in the published XMLTV guides."""
 
+import copy
 import csv
 import json
 import sys
@@ -22,14 +23,15 @@ SOURCE_BY_CHANNEL = {
 
 def read_updates(channel_ids):
     with MAPPING.open(encoding="utf-8-sig", newline="") as handle:
-        mapped_ids = {row["tvg_id"]: row["source_id"] for row in csv.DictReader(handle)}
+        mapped_rows = {row["tvg_id"]: row for row in csv.DictReader(handle)}
     now = datetime.now(timezone.utc)
     source_urls = dict(SOURCES)
     updates = {}
     source_guides = {}
     for channel_id in channel_ids:
         source_name = SOURCE_BY_CHANNEL[channel_id]
-        source_id = mapped_ids[channel_id]
+        source_id = mapped_rows[channel_id]["source_id"]
+        display_name = mapped_rows[channel_id]["display_name"].strip() or channel_id
         if source_name not in source_guides:
             source_guides[source_name] = download_xml(source_name, source_urls[source_name])
         guide = source_guides[source_name]
@@ -47,10 +49,15 @@ def read_updates(channel_ids):
         ):
             raise RuntimeError(f"{source_name}: missing current XMLTV data for {source_id}")
         programmes.sort(key=lambda node: xmltv_timestamp(node.get("start", "")))
-        channels[0].set("id", channel_id)
+        channel = copy.deepcopy(channels[0])
+        channel.set("id", channel_id)
+        for node in list(channel.findall("display-name")):
+            channel.remove(node)
+        ET.SubElement(channel, "display-name", {"lang": "ja"}).text = display_name
+        programmes = [copy.deepcopy(programme) for programme in programmes]
         for programme in programmes:
             programme.set("channel", channel_id)
-        updates[channel_id] = (channels[0], programmes)
+        updates[channel_id] = (channel, programmes)
     return updates
 
 
