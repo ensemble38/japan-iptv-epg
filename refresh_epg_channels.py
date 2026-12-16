@@ -34,7 +34,14 @@ def read_updates(channel_ids):
             source_guides[source_name] = download_xml(source_name, source_urls[source_name])
         guide = source_guides[source_name]
         channels = [node for node in guide.findall("channel") if node.get("id") == source_id]
-        programmes = [node for node in guide.findall("programme") if node.get("channel") == source_id]
+        programmes = []
+        for node in guide.findall("programme"):
+            if node.get("channel") != source_id:
+                continue
+            start = xmltv_timestamp(node.get("start", ""))
+            stop = xmltv_timestamp(node.get("stop", ""))
+            if start is not None and stop is not None and start < stop:
+                programmes.append(node)
         if len(channels) != 1 or not any(
             xmltv_timestamp(node.get("stop")) > now for node in programmes if node.get("stop")
         ):
