@@ -39,9 +39,9 @@ SPECIALIST_IDS = {
 
 ROUTE_UPDATES = {
     "http://125.227.210.55:1004/VideoInput/play.ts": "http://50.7.38.210:8072/discoverytwn_twn/playlist.m3u8",
-    "http://125.227.210.55:1008/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/5Y-w6KeG.m3u8",
+    "http://125.227.210.55:1008/VideoInput/play.ts": "http://31.43.191.125:8080/live/restream/restream/158781.ts",
     "http://125.227.210.55:1036/VideoInput/play.ts": "https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8",
-    "http://125.227.210.55:1038/VideoInput/play.ts": "https://hrtv.118138.xyz/hr/VFZCUw.m3u8",
+    "http://125.227.210.55:1038/VideoInput/play.ts": "http://best-8k.org:80/live/dtv2024_800910/zR4XazRG/283901.ts",
     "http://125.227.210.55:3018/VideoInput/play.ts": "http://211.72.174.95:8112/0.ts",
     "http://125.227.210.55:3049/VideoInput/play.ts": "http://211.72.174.95:8113/0.ts",
     "http://125.227.210.55:3024/VideoInput/play.ts": "http://211.72.174.95:8116/0.ts",
@@ -293,9 +293,9 @@ TAIWAN_HINET_CHANNELS = [
     ("HBOAsia.sg@Taiwan", "HBO HD", "1003", "HBO HD（チェコ版）"),
     ("DiscoveryAsia.sg@Taiwan", "Discovery Asia HD", "1004", "Discovery Asia HD（アジア回線・台湾番組照合済・途中切断あり）"),
     ("VideolandSports.tw", "緯來體育台HD", "1005", "緯來體育台HD（ロゴ確認済）"),
-    ("TTV.tw", "台視HD", "1008", "台視HD（予備・局ロゴ・映像・音声確認済）"),
+    ("TTV.tw", "台視HD", "1008", "台視HD（予備・別配信元・局ロゴ・映像・音声確認済）"),
     ("TVBSNews.tw", "TVBS新聞台HD", "1036", "TVBS新聞台HD（ロゴ確認済）"),
-    ("TVBS.tw", "TVBS HD", "1038", "TVBS HD（ロゴ確認済）"),
+    ("TVBS.tw", "TVBS HD", "1038", "TVBS HD（別配信元・局ロゴ・映像・音声確認済）"),
     ("SETNews.tw", "三立新聞台", "3022", "三立新聞台（ロゴ確認済）"),
     ("PTS.tw", "公視HD", "3024", "公視HD（ロゴ確認済）"),
     ("CNNInternational.us@Taiwan", "CNN International HD", "3026", "CNN International HD（番組表照合済）"),
