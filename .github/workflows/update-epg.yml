@@ -64,6 +64,11 @@ jobs:
             read -r -a channel_ids <<< "$REFRESH_CHANNELS"
             python refresh_epg_channels.py "${channel_ids[@]}"
           fi
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            python refresh_epg_channels.py \
+              KBSWorld.kr CinemaxAsia.sg@Taiwan CNBCAsia.sg@Taiwan \
+              HBOAsia.sg@Taiwan CNNInternational.us@Taiwan CartoonNetworkAsia.sg@Taiwan
+          fi
           if [[ "$REFRESH_REASSIGNED_ADULT" == "true" ]]; then
             python refresh_reassigned_adult_channels.py
           fi

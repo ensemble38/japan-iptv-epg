@@ -11,10 +11,12 @@ from build_epg import MAPPING, PUBLIC, SOURCES, download_xml, write_xmltv, xmltv
 
 
 SOURCE_BY_CHANNEL = {
-    "CinemaxAsia.sg@Taiwan": "epgpw-tw-cinemax",
-    "CNBCAsia.sg@Taiwan": "epgshare-uk1",
-    "HBOAsia.sg@Taiwan": "epgshare-cz1",
-    "CartoonNetworkAsia.sg@Taiwan": "epgpw-tw-cartoon-network",
+    "KBSWorld.kr": "epgshare-sg1",
+    "CinemaxAsia.sg@Taiwan": "epgshare-sg1",
+    "CNBCAsia.sg@Taiwan": "epgshare-sg1",
+    "HBOAsia.sg@Taiwan": "epgshare-sg1",
+    "CNNInternational.us@Taiwan": "epgshare-sg1",
+    "CartoonNetworkAsia.sg@Taiwan": "epgshare-sg1",
 }
 
 
@@ -24,10 +26,13 @@ def read_updates(channel_ids):
     now = datetime.now(timezone.utc)
     source_urls = dict(SOURCES)
     updates = {}
+    source_guides = {}
     for channel_id in channel_ids:
         source_name = SOURCE_BY_CHANNEL[channel_id]
         source_id = mapped_ids[channel_id]
-        guide = download_xml(source_name, source_urls[source_name])
+        if source_name not in source_guides:
+            source_guides[source_name] = download_xml(source_name, source_urls[source_name])
+        guide = source_guides[source_name]
         channels = [node for node in guide.findall("channel") if node.get("id") == source_id]
         programmes = [node for node in guide.findall("programme") if node.get("channel") == source_id]
         if len(channels) != 1 or not any(

@@ -29,6 +29,7 @@ SOURCES = [
     ("epgshare-jp1", "https://epgshare01.online/epgshare01/epg_ripper_JP1.xml.gz"),
     ("epgshare-jp2", "https://epgshare01.online/epgshare01/epg_ripper_JP2.xml.gz"),
     ("epgshare-kr1", "https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz"),
+    ("epgshare-sg1", "https://epgshare01.online/epgshare01/epg_ripper_SG1.xml.gz"),
     (
         "bs10-premium",
         "https://raw.githubusercontent.com/Thibi-kuro-Sanboooo/Japan-IPTV-EPG/main/bs10premium.xml",
