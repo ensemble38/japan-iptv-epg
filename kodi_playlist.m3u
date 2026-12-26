@@ -55,7 +55,7 @@ https://ri.shinori.my.id/pxx.php?shk_cid=bs08
 #EXTINF:-1 tvg-id="WOWOWPrime.jp" tvg-name="WOWOWプライム" group-title="02 BS",WOWOWプライム
 https://ri.shinori.my.id/pxx.php?shk_cid=bs12
 #EXTINF:-1 tvg-id="GreenChannel.jp" tvg-name="グリーンチャンネル" group-title="02 BS",グリーンチャンネル
-https://ri.shinori.my.id/pxx.php?shk_cid=bs14
+https://raw.githubusercontent.com/ajiousama/himitsu/main/gchmain_master.m3u8
 #EXTINF:-1 tvg-id="Animax.in" tvg-name="アニマックス" group-title="02 BS",アニマックス
 https://ri.shinori.my.id/pxx.php?shk_cid=bs15
 #EXTINF:-1 tvg-id="JSPORTS1.jp" tvg-name="J SPORTS 1" group-title="02 BS",J SPORTS 1
