@@ -58,23 +58,23 @@ SOURCES = [
     ("epgpw-tw-543802", "https://epg.pw/api/epg.xml?channel_id=543802"),
     ("epgpw-tw-456640", "https://epg.pw/api/epg.xml?channel_id=456640"),
     ("epgpw-kbs-world", "https://epg.pw/api/epg.xml?channel_id=410289"),
-    ("epgpw-tw-ftv-news-hd", "https://epg.pw/api/epg.xml?channel_id=457340"),
-    ("epgpw-tw-ttv-hd", "https://epg.pw/api/epg.xml?channel_id=457211"),
+    ("epgpw-tw-ftv-news-hd", "https://epg.pw/api/epg.xml?channel_id=456553"),
+    ("epgpw-tw-ttv-hd", "https://epg.pw/api/epg.xml?channel_id=456505"),
     ("epgpw-tw-set-taiwan", "https://epg.pw/api/epg.xml?channel_id=456529"),
     ("epgpw-tw-cinemax", "https://epg.pw/api/epg.xml?channel_id=456574"),
     ("epgshare-uk1", "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz"),
     ("epgshare-cz1", "https://epgshare01.online/epgshare01/epg_ripper_CZ1.xml.gz"),
-    ("epgpw-tw-discovery-asia-hd", "https://epg.pw/api/epg.xml?channel_id=457263"),
+    ("epgpw-tw-discovery-asia-hd", "https://epg.pw/api/epg.xml?channel_id=456671"),
     ("epgpw-tw-videoland-sports", "https://epg.pw/api/epg.xml?channel_id=456575"),
     ("epgpw-tw-tvbs-news", "https://epg.pw/api/epg.xml?channel_id=456556"),
     ("epgpw-tw-tvbs", "https://epg.pw/api/epg.xml?channel_id=456557"),
     ("epgpw-tw-set-news", "https://epg.pw/api/epg.xml?channel_id=456555"),
-    ("epgpw-tw-pts-hd", "https://epg.pw/api/epg.xml?channel_id=457215"),
-    ("epgpw-tw-cnni-hd", "https://epg.pw/api/epg.xml?channel_id=457346"),
+    ("epgpw-tw-pts-hd", "https://epg.pw/api/epg.xml?channel_id=456511"),
+    ("epgpw-tw-cnni-hd", "https://epg.pw/api/epg.xml?channel_id=456502"),
     ("epgpw-tw-cartoon-network", "https://epg.pw/api/epg.xml?channel_id=456522"),
     ("epgpw-tw-cti-entertainment", "https://epg.pw/api/epg.xml?channel_id=456539"),
     ("epgpw-tw-tvbs-g", "https://epg.pw/api/epg.xml?channel_id=456543"),
-    ("epgpw-tw-ctv-hd", "https://epg.pw/api/epg.xml?channel_id=457213"),
+    ("epgpw-tw-ctv-hd", "https://epg.pw/api/epg.xml?channel_id=456508"),
     ("epgpw-cnn-international", "https://epg.pw/api/epg.xml?channel_id=76797"),
     ("epgpw-jimjam", "https://epg.pw/api/epg.xml?channel_id=7218"),
     ("epgpw-adult-brazzers", "https://epg.pw/api/epg.xml?channel_id=6926"),
@@ -111,23 +111,23 @@ TAIWAN_SOURCE_IDS = {
 
 FRESHNESS_REQUIRED_SOURCE_IDS = TAIWAN_SOURCE_IDS | {
     "410289",
-    "457340",
-    "457211",
+    "456553",
+    "456505",
     "456529",
     "456574",
     "CNBC.HD.uk",
     "HBO.cz",
-    "457263",
+    "456671",
     "456575",
     "456556",
     "456557",
     "456555",
-    "457215",
-    "457346",
+    "456511",
+    "456502",
     "456522",
     "456539",
     "456543",
-    "457213",
+    "456508",
 }
 
 TAIWAN_PERFORMER_SOURCE_IDS = {"456834", "456835", "456836", "456841", "456842"}
@@ -539,8 +539,11 @@ def main() -> None:
                     "latest_stop": latest_stop.isoformat() if latest_stop else "missing",
                 }
             )
+            # Never publish expired rows, but let only this channel fall back to its
+            # name: one dead source must not freeze the guide of every channel.
+            programmes[source_id] = []
     if stale_source_ids:
-        raise RuntimeError(f"Refusing to publish stale Taiwan guide: {stale_source_ids}")
+        print(f"::warning::Channels without a current guide: {stale_source_ids}", flush=True)
 
     translation_requests = populate_translation_cache(programmes)
 
@@ -670,6 +673,7 @@ def main() -> None:
         "shortened_visible_titles": shortened_visible_titles,
         "translation_requests": translation_requests,
         "missing_source_ids": missing_source_ids,
+        "stale_source_ids": stale_source_ids,
         "fallback_channels": fallback_channels,
         "fallback_programmes": fallback_programmes,
         "freshness_checked_source_ids": sorted(FRESHNESS_REQUIRED_SOURCE_IDS),
