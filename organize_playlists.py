@@ -48,7 +48,7 @@ ROUTE_UPDATES = {
 }
 
 SOURCE_UPDATES = {
-    "GreenChannel.jp": "http://203.156.125.132:5002/bs14.m3u8?token=guoziyun&gid=bs14&channel=zhongying",
+    "GreenChannel.jp": "https://ensemble38.github.io/japan-iptv-epg/greenchannel.m3u8",
     "CartoonNetworkAsia.sg@Taiwan": "http://50.7.38.210:8072/momo1_twn/playlist.m3u8",
     "HBOAsia.sg@Taiwan": "http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8",
     "CNBCAsia.sg@Taiwan": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
