@@ -49,10 +49,10 @@ ROUTE_UPDATES = {
 
 SOURCE_UPDATES = {
     "GreenChannel.jp": "https://ensemble38.github.io/japan-iptv-epg/greenchannel.m3u8",
-    # The raw .ts endpoint advertises Content-Length: 0 and some IPTV apps stop
-    # after their initial buffer.  The server's native rolling HLS playlist
-    # exposes the same Amazing TV feed as six 10-second segments and refreshes.
-    "Taiwan3016.tw": "http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.m3u8",
+    # The native HLS route intermittently returns 403.  Keep the continuously
+    # verified TS feed and force capable players to treat it as an endless
+    # realtime stream through SOURCE_HEADERS below.
+    "Taiwan3016.tw": "http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.ts",
     "CartoonNetworkAsia.sg@Taiwan": "http://50.7.38.210:8072/momo1_twn/playlist.m3u8",
     "HBOAsia.sg@Taiwan": "http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8",
     "CNBCAsia.sg@Taiwan": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
@@ -76,11 +76,17 @@ SOURCE_UPDATES = {
 }
 
 SOURCE_HEADERS = {
-    # Keep the Xtream HLS session on the same client profile used by the
-    # verified Smart TV route.  VLC and Kodi understand these directives.
+    # The server advertises Content-Length: 0 on this endless TS stream.  Kodi
+    # must bypass its cURL path and buffer it as a realtime FFmpeg stream;
+    # VLC should reconnect and keep a larger network buffer.
     "Taiwan3016.tw": [
-        "#EXTVLCOPT:http-user-agent=SmartTV",
-        "#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=SmartTV",
+        "#EXTVLCOPT:http-reconnect=true",
+        "#EXTVLCOPT:network-caching=5000",
+        "#KODIPROP:inputstream=inputstream.ffmpegdirect",
+        "#KODIPROP:mimetype=video/mp2t",
+        "#KODIPROP:inputstream.ffmpegdirect.open_mode=ffmpeg",
+        "#KODIPROP:inputstream.ffmpegdirect.is_realtime_stream=true",
+        "#KODIPROP:inputstream.ffmpegdirect.stream_mode=timeshift",
     ],
 }
 
