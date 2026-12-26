@@ -49,6 +49,10 @@ ROUTE_UPDATES = {
 
 SOURCE_UPDATES = {
     "GreenChannel.jp": "https://ensemble38.github.io/japan-iptv-epg/greenchannel.m3u8",
+    # The raw .ts endpoint advertises Content-Length: 0 and some IPTV apps stop
+    # after their initial buffer.  The server's native rolling HLS playlist
+    # exposes the same Amazing TV feed as six 10-second segments and refreshes.
+    "Taiwan3016.tw": "http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.m3u8",
     "CartoonNetworkAsia.sg@Taiwan": "http://50.7.38.210:8072/momo1_twn/playlist.m3u8",
     "HBOAsia.sg@Taiwan": "http://88.212.15.50/live/test_hbo_hd_hevc/playlist.m3u8",
     "CNBCAsia.sg@Taiwan": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
