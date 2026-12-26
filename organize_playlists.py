@@ -75,6 +75,15 @@ SOURCE_UPDATES = {
     "CGNTVJapan.jp@SD": "https://www.youtube.com/channel/UCtmf6YK4fCCOzlPWcbQvITw/live",
 }
 
+SOURCE_HEADERS = {
+    # Keep the Xtream HLS session on the same client profile used by the
+    # verified Smart TV route.  VLC and Kodi understand these directives.
+    "Taiwan3016.tw": [
+        "#EXTVLCOPT:http-user-agent=SmartTV",
+        "#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=SmartTV",
+    ],
+}
+
 NEW_CHANNELS = [
     (
         '#EXTINF:-1 tvg-id="rch_47" tvg-name="日テレNEWS" tvg-chno="CH 104" '
@@ -445,7 +454,9 @@ def organize(path: Path) -> None:
         url = next(line for line in block[1:] if line and not line.startswith("#"))
         replacement = ROUTE_UPDATES.get(url) or SOURCE_UPDATES.get(playlist_id)
         if replacement:
-            block[:] = [line for line in block if line.startswith("#")]
+            headers = SOURCE_HEADERS.get(playlist_id, [])
+            block[:] = [line for line in block if line.startswith("#") and line not in headers]
+            block.extend(headers)
             block.append(replacement)
         if playlist_id == "CGNTVJapan.jp@SD":
             block[0] = block[0].replace(
