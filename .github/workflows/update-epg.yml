@@ -6,6 +6,7 @@ on:
     paths:
       - "channels.csv"
       - "kodi_playlist.m3u"
+      - "greenchannel.m3u8"
       - "refresh_epg_channels.py"
       - "refresh_reassigned_adult_channels.py"
       - ".github/workflows/update-epg.yml"
@@ -98,7 +99,8 @@ jobs:
               json.loads(Path(f"public/{file}").read_bytes())
           PY
           cp kodi_playlist.m3u public/japan_iptv_kodi_tv_safe.m3u
-          cp greenchannel.m3u8 public/greenchannel.m3u8
+      - name: Include Green Channel HLS in every Pages build
+        run: cp greenchannel.m3u8 public/greenchannel.m3u8
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
